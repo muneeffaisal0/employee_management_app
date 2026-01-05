@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "397659477874",
+    "project_id": "employee-management-app-7562b",
+    "storage_bucket": "employee-management-app-7562b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:397659477874:android:8a8e63a872cafe95672feb",
+        "android_client_info": {
+          "package_name": "com.example.employee_management_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_JRptE_LtTB0bxvCmOLgO2tnqbVgiFiM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
