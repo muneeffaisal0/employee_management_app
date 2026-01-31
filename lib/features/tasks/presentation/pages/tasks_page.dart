@@ -21,11 +21,24 @@ class _TasksPageState extends ConsumerState<TasksPage> with TickerProviderStateM
   late TabController _tabController;
   bool _showCreateTask = false;
 
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 4, vsync: this);
-  }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _tabController = TabController(length: 4, vsync: this);
+  // }
+
+    @override
+    void initState() {
+      super.initState();
+      _tabController = TabController(length: 4, vsync: this);
+
+      Future.microtask(() {
+        final authState = ref.read(authProvider);
+        if (authState is AuthAuthenticated) {
+          ref.read(taskProvider.notifier).loadTasks(userId: authState.user.id);
+        }
+      });
+    }
 
   @override
   void dispose() {
@@ -49,18 +62,7 @@ class _TasksPageState extends ConsumerState<TasksPage> with TickerProviderStateM
     //   ref.read(taskProvider.notifier).loadTasks(userId: user.id);
     // });
 
-    @override
-    void initState() {
-      super.initState();
-      _tabController = TabController(length: 4, vsync: this);
 
-      Future.microtask(() {
-        final authState = ref.read(authProvider);
-        if (authState is AuthAuthenticated) {
-          ref.read(taskProvider.notifier).loadTasks(userId: authState.user.id);
-        }
-      });
-    }
 
 
     return Scaffold(
@@ -89,9 +91,8 @@ class _TasksPageState extends ConsumerState<TasksPage> with TickerProviderStateM
         controller: _tabController,
         children: [
           _buildTaskList(taskState.tasks.where((task) =>
-            task.assignedToId == user.id).toList(), user),
-          _buildTaskList(taskState.tasks.where((task) =>
-            task.assignedById == user.id).toList(), user),
+            task.assignedToId == user.id && task.status != TaskStatus.completed).toList(), user),
+          _buildAssignedByTasks(user),
           _buildOverdueTasks(user),
           _buildTaskList(taskState.tasks.where((task) =>
             task.status == TaskStatus.completed).toList(), user),
@@ -212,7 +213,7 @@ class _TasksPageState extends ConsumerState<TasksPage> with TickerProviderStateM
     final taskState = ref.watch(taskProvider);
 
     return FutureBuilder<List<Task>>(
-      future: ref.read(taskProvider.notifier).getOverdueTasks(),
+      future: ref.read(taskProvider.notifier).getOverdueTasks(user.id),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
@@ -220,6 +221,22 @@ class _TasksPageState extends ConsumerState<TasksPage> with TickerProviderStateM
 
         final overdueTasks = snapshot.data ?? [];
         return _buildTaskList(overdueTasks, user);
+      },
+    );
+  }
+
+    Widget _buildAssignedByTasks(User user) {
+    final taskState = ref.watch(taskProvider);
+
+    return FutureBuilder<List<Task>>(
+      future: ref.read(taskProvider.notifier).getTasksAssignedBy(userId: user.id, assignedTo: false),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final assignedByTasks = snapshot.data ?? [];
+        return _buildTaskList(assignedByTasks, user);
       },
     );
   }

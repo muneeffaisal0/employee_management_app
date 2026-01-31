@@ -320,6 +320,8 @@ class _CreateTaskDialogState extends ConsumerState<CreateTaskDialog> {
           const SnackBar(content: Text('Task created successfully')),
         );
       }
+      await ref.read(taskProvider.notifier)
+    .loadTasks(userId: widget.currentUser.id);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

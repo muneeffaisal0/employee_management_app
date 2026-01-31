@@ -16,7 +16,7 @@ abstract class TaskRepository {
 
   // Task filtering and search
   Future<List<Task>> getTasksByPriority(TaskPriority priority);
-  Future<List<Task>> getOverdueTasks();
+  Future<List<Task>> getOverdueTasks(String userId);
   Future<List<Task>> getTasksDueSoon({int days = 7});
   Future<List<Task>> searchTasks(String query);
 

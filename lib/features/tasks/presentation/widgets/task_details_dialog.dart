@@ -115,7 +115,7 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
 
                     // Status Update (if user can update)
                     if (_canUpdateStatus(currentUser, task))
-                      _buildStatusUpdateSection(),
+                      _buildStatusUpdateSection(currentUser, task),
 
                     const SizedBox(height: 24),
 
@@ -204,7 +204,7 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
     );
   }
 
-  Widget _buildStatusUpdateSection() {
+  Widget _buildStatusUpdateSection(User currentUser, Task task) {
     final task = widget.task;
 
     return Column(
@@ -220,7 +220,12 @@ class _TaskDetailsDialogState extends ConsumerState<TaskDetailsDialog> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: TaskStatus.values.map((status) {
+          children: TaskStatus.values.where((status){
+            if(currentUser.id==task.assignedToId && status==TaskStatus.cancelled){
+              return false;
+            }
+            return true;
+          }).map((status) {
             final isSelected = task.status == status;
             return ElevatedButton(
               onPressed: isSelected || _isUpdatingStatus

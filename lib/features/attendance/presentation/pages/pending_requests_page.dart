@@ -133,6 +133,29 @@ class _PendingRequestsPageState extends ConsumerState<PendingRequestsPage> {
     );
   }
 
+  Widget _buildEmployeeName(String userId) {
+  return FutureBuilder<String>(
+    future: ref
+        .read(attendanceProvider.notifier)
+        .getUserName(userId),
+    builder: (context, snapshot) {
+      if (snapshot.connectionState == ConnectionState.waiting) {
+        return const Text('Employee Name: Loading...');
+      }
+
+      if (snapshot.hasError || !snapshot.hasData) {
+        return const Text('Employee Name: Unknown');
+      }
+
+      return Text(
+        'Employee Name: ${snapshot.data!}',
+        style: Theme.of(context).textTheme.bodyMedium,
+      );
+    },
+  );
+}
+
+
   Widget _buildRequestsList(List<AttendanceRecord> requests, User currentUser) {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
@@ -178,6 +201,8 @@ class _PendingRequestsPageState extends ConsumerState<PendingRequestsPage> {
                   'Employee ID: ${record.userId}',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
+                const SizedBox(height: 12),
+                _buildEmployeeName(record.userId),
                 const SizedBox(height: 8),
                 Text(
                   'Requested: ${DateFormat('MMM d, y HH:mm').format(record.regularizationRequestedAt!)}',
@@ -191,7 +216,6 @@ class _PendingRequestsPageState extends ConsumerState<PendingRequestsPage> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: Colors.blue.shade200),
                     ),
@@ -391,6 +415,7 @@ class _PendingRequestsPageState extends ConsumerState<PendingRequestsPage> {
       ),
     );
   }
+
 
   Future<void> _processApproval(
     AttendanceRecord record,

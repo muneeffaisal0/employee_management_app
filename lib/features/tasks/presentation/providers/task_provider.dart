@@ -60,6 +60,17 @@ class TaskNotifier extends StateNotifier<TaskState> {
     }
   }
 
+
+  Future<List<Task>>getTasksAssignedBy({String? userId, bool assignedTo = false}) async {
+    if (userId == null) return[];
+
+    try {
+      return await _getTasksUseCase.execute(userId, assignedTo: false);
+    } catch (e) {
+      state = state.copyWith(error: e.toString());
+      return [];
+    }
+  }
   Future<void> createTask({
     required String title,
     required String description,
@@ -106,9 +117,9 @@ class TaskNotifier extends StateNotifier<TaskState> {
     }
   }
 
-  Future<List<Task>> getOverdueTasks() async {
+  Future<List<Task>> getOverdueTasks(String userId) async {
     try {
-      return await _getOverdueTasksUseCase.execute();
+      return await _getOverdueTasksUseCase.execute(userId);
     } catch (e) {
       state = state.copyWith(error: e.toString());
       return [];

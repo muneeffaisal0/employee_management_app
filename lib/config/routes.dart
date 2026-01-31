@@ -6,6 +6,7 @@ import 'package:employee_management_app/features/auth/presentation/pages/firebas
 import 'package:employee_management_app/features/auth/presentation/providers/auth_provider.dart';
 import 'package:employee_management_app/features/auth/presentation/providers/auth_state.dart';
 import 'package:employee_management_app/features/attendance/presentation/pages/dashboard_page.dart';
+import 'package:employee_management_app/features/reports/presentation/pages/reports_page.dart';
 import 'package:employee_management_app/features/attendance/presentation/pages/attendance_page.dart';
 import 'package:employee_management_app/features/attendance/presentation/pages/pending_requests_page.dart';
 import 'package:employee_management_app/features/tasks/presentation/pages/tasks_page.dart';
@@ -184,6 +185,11 @@ class _DashboardContent extends StatelessWidget {
             'Role: ${user.role.displayName}',
             style: Theme.of(context).textTheme.bodyLarge,
           ),
+          const SizedBox(height: 4),
+          Text(
+            'Reports To: ${user.managerName}',
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
           const SizedBox(height: 24),
           Expanded(
             child: GridView.count(
@@ -259,17 +265,17 @@ class _DashboardCard extends StatelessWidget {
   }
 }
 
-class ReportsPage extends StatelessWidget {
-  const ReportsPage({super.key});
+// class ReportsPage extends StatelessWidget {
+//   const ReportsPage({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Reports')),
-      body: const Center(child: Text('Reports')),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(title: const Text('Reports')),
+//       body: const Center(child: Text('Reports')),
+//     );
+//   }
+// }
 
 class AdminPage extends StatelessWidget {
   const AdminPage({super.key});

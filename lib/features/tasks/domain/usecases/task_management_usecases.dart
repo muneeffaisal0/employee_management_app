@@ -67,8 +67,8 @@ class GetOverdueTasksUseCase {
 
   GetOverdueTasksUseCase(this._repository);
 
-  Future<List<Task>> execute() async {
-    return await _repository.getOverdueTasks();
+  Future<List<Task>> execute(String userId) async {
+    return await _repository.getOverdueTasks(userId);
   }
 }
 

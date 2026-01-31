@@ -199,7 +199,7 @@ class TaskRepositoryImpl implements TaskRepository {
   }
 
   @override
-  Future<List<Task>> getOverdueTasks() async {
+  Future<List<Task>> getOverdueTasks(String userId) async {
     if (!_firebaseService.isInitialized) {
       return [];
     }
@@ -212,7 +212,8 @@ class TaskRepositoryImpl implements TaskRepository {
         task.dueDate != null &&
         task.dueDate!.isBefore(now) &&
         task.status != TaskStatus.completed &&
-        task.status != TaskStatus.cancelled
+        task.status != TaskStatus.cancelled &&
+        task.assignedToId == userId
       ).toList();
     } catch (e) {
       print('Error getting overdue tasks: $e');

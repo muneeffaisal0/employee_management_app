@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  excel: ^2.1.0
+
+
   # State Management
   flutter_riverpod: ^2.4.9
 

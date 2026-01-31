@@ -43,6 +43,11 @@ class DashboardPage extends ConsumerWidget {
               'Role: ${user.role.displayName}',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            const SizedBox(height: 8),
+            Text(
+              'Report To: ${user.managerName}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 32),
             Text(
               'Quick Actions',

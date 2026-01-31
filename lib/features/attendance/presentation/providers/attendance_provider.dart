@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
 import '../../domain/entities/attendance_record.dart';
+import 'package:employee_management_app/core/services/user_service.dart';
 import '../../../../core/services/attendance_service.dart';
 
 class AttendanceState {
@@ -31,6 +32,7 @@ class AttendanceState {
 
 class AttendanceNotifier extends StateNotifier<AttendanceState> {
   final AttendanceService _attendanceService;
+  final UserService _userService = UserService();
   SharedPreferences? _prefs; // Keep for offline support
   final String _storageKey = 'attendance_records';
 
@@ -48,6 +50,39 @@ class AttendanceNotifier extends StateNotifier<AttendanceState> {
     }
     await _loadRecords();
   }
+
+  //  Future<String> _getUserName(String userId) async {
+  //   try {
+  //     final user = await _userService.getUser(userId);
+  //     if (user != null) {
+  //       // Update last login
+  //       print('User name: ${user.name}');
+  //       return user.name;
+  //     } else {
+  //       state = state.copyWith(error: 'User data not found: $userId');
+  //     }
+  //   } catch (e) {
+  //     state = state.copyWith(error: 'User data not found: $userId');
+  //   }
+  // }
+
+
+  Future<String> getUserName(String userId) async {
+  try {
+    final user = await _userService.getUser(userId);
+
+    if (user != null) {
+      print('User name: ${user.name}');
+      return user.name;
+    } else {
+      throw Exception('User data not found: $userId');
+    }
+  } catch (e) {
+    state = state.copyWith(error: 'User data not found: $userId');
+    rethrow;
+  }
+}
+
 
   Future<void> _loadRecords() async {
     state = state.copyWith(isLoading: true);
@@ -222,6 +257,12 @@ class AttendanceNotifier extends StateNotifier<AttendanceState> {
         'requestedCheckOutTime': requestedCheckOutTime?.toIso8601String(),
         'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
+        'checkInTime': null,
+        'checkOutTime': null,
+        'regularizationComment': null,
+        'regularizationApprovedAt': null,
+        'approvedBy': null ,
+        'totalHours': null,
       };
 
       print('Saving regularization data: $updateData');
